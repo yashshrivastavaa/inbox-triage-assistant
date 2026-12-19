@@ -1,0 +1,17 @@
+{
+  "name": "inbox-triage-assistant",
+  "version": "1.0.0",
+  "description": "Safe deterministic triage and draft-reply assistant for customer support inboxes",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
