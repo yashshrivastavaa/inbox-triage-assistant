@@ -1,0 +1,253 @@
+:root {
+  --bg: #0f0d1a;
+  --surface: #18142b;
+  --surface-alt: #211c3a;
+  --border: #322b57;
+  --text: #f3f1ff;
+  --muted: #b8b2d8;
+  --accent: #a78bfa;
+  --urgent-bg: #4c1d24;
+  --urgent-text: #fecdd3;
+  --high-bg: #452719;
+  --high-text: #fed7aa;
+  --normal-bg: #1e293b;
+  --normal-text: #cbd5e1;
+  --escalate-bg: #4c1d24;
+  --escalate-text: #fecdd3;
+  --needs-bg: #423315;
+  --needs-text: #fde68a;
+  --draft-bg: #173a2c;
+  --draft-text: #a7f3d0;
+  --noncust-bg: #27233f;
+  --noncust-text: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.snapshot {
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-card[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.summary-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filters select,
+.filters input {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.filters input {
+  flex: 1 1 220px;
+}
+
+.shown-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.priority-urgent {
+  background: var(--urgent-bg);
+  color: var(--urgent-text);
+}
+
+.priority-high {
+  background: var(--high-bg);
+  color: var(--high-text);
+}
+
+.priority-normal {
+  background: var(--normal-bg);
+  color: var(--normal-text);
+}
+
+.route-escalate {
+  background: var(--escalate-bg);
+  color: var(--escalate-text);
+}
+
+.route-needs_info_or_owner {
+  background: var(--needs-bg);
+  color: var(--needs-text);
+}
+
+.route-draft_reply {
+  background: var(--draft-bg);
+  color: var(--draft-text);
+}
+
+.route-not_customer {
+  background: var(--noncust-bg);
+  color: var(--noncust-text);
+}
+
+.chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.expand-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.card-details {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.draft-box {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+}
+
+.how-it-works {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.how-it-works h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.how-it-works ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
