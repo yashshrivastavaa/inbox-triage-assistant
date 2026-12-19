@@ -37,3 +37,7 @@ npm test
 
 LLM phrasing is optional; deterministic template mode is the default. When `ANTHROPIC_API_KEY` is set (tested live with Claude), every LLM-generated draft still passes the strict validator and requires human approval before anything is sent.
 
+## Live Demo
+
+The `web/` Next.js viewer includes a **Try it live** panel where reviewers can pick any sample (`m01`–`m24`) and step through the pipeline. Triage fields (redacted text, ticket match, route, priority, rule) are precomputed at build time, while the draft step runs live in the browser—using template mode by default, or calling Anthropic directly if you paste an optional API key (stored in React state only, never sent to our server).
+

@@ -243,7 +243,6 @@ describe('generateDraft with mocked fetch', () => {
   });
 
   it('a) returns draft_source "llm" for a valid Claude reply and sends only facts (no customer text/PII)', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
     const validReply = `Hello, as of ${exportedAtLabel}, your Split AC SR-40087 is scheduled for Saturday, 12 December in the 14:00-17:00 slot.`;
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -251,11 +250,17 @@ describe('generateDraft with mocked fetch', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const res = await generateDraft(facts);
+    const res = await generateDraft(facts, { apiKey: 'test-key' });
     expect(res.draft_source).toBe('llm');
     expect(res.fallback_reason).toBeNull();
     expect(res.draft).toBe(validReply);
+    expect(JSON.stringify(res)).not.toContain('test-key');
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.anthropic.com/v1/messages');
+    expect(fetchMock.mock.calls[0][1].headers['x-api-key']).toBe('test-key');
+    expect(
+      fetchMock.mock.calls[0][1].headers['anthropic-dangerous-direct-browser-access']
+    ).toBeUndefined();
 
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string);
     const promptText = body.messages[0].content as string;
@@ -266,7 +271,6 @@ describe('generateDraft with mocked fetch', () => {
   });
 
   it('b) falls back to template with "llm_rejected_fallback" when reply has invented date, "tomorrow", or refund promise', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
     for (const badText of [
       `As of ${exportedAtLabel}, scheduled for 2026-12-19.`,
       `As of ${exportedAtLabel}, technician will come tomorrow.`,
@@ -279,7 +283,7 @@ describe('generateDraft with mocked fetch', () => {
           json: async () => ({ content: [{ type: 'text', text: badText }] }),
         })
       );
-      const res = await generateDraft(facts);
+      const res = await generateDraft(facts, { apiKey: 'test-key' });
       expect(res.draft_source).toBe('llm_rejected_fallback');
       expect(res.fallback_reason).toMatch(/^validator: /);
       expect(res.draft).toBe(buildTemplateDraft(facts));
@@ -287,10 +291,8 @@ describe('generateDraft with mocked fetch', () => {
   });
 
   it('c) falls back to template with "llm_rejected_fallback" on fetch throw or HTTP 500', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
-
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')));
-    const errRes = await generateDraft(facts);
+    const errRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(errRes.draft_source).toBe('llm_rejected_fallback');
     expect(errRes.fallback_reason).toBe('exception: network down');
     expect(errRes.draft).toBe(buildTemplateDraft(facts));
@@ -303,7 +305,7 @@ describe('generateDraft with mocked fetch', () => {
         text: async () => 'internal server error',
       })
     );
-    const httpRes = await generateDraft(facts);
+    const httpRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(httpRes.draft_source).toBe('llm_rejected_fallback');
     expect(httpRes.fallback_reason).toBe('http_500: internal server error');
     expect(httpRes.draft).toBe(buildTemplateDraft(facts));
@@ -322,7 +324,6 @@ describe('generateDraft with mocked fetch', () => {
   });
 
   it('e) accepts a reply with a non-text block first and valid text block second, and reports detailed empty_response when no text block exists', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
     const validReply = `Hello, as of ${exportedAtLabel}, your Split AC SR-40087 is scheduled for Saturday, 12 December in the 14:00-17:00 slot.`;
 
     vi.stubGlobal(
@@ -338,7 +339,7 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const okRes = await generateDraft(facts);
+    const okRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(okRes.draft_source).toBe('llm');
     expect(okRes.fallback_reason).toBeNull();
     expect(okRes.draft).toBe(validReply);
@@ -353,7 +354,7 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const emptyRes = await generateDraft(facts);
+    const emptyRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(emptyRes.draft_source).toBe('llm_rejected_fallback');
     expect(emptyRes.fallback_reason).toBe(
       'empty_response: stop_reason=max_tokens, block_types=thinking'
@@ -365,8 +366,6 @@ describe('generateDraft with mocked fetch', () => {
   });
 
   it('f) rejects "Subject:" and "**" bold markdown, and accepts a clean 2-sentence reply', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
-
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -381,7 +380,7 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const subjRes = await generateDraft(facts);
+    const subjRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(subjRes.draft_source).toBe('llm_rejected_fallback');
     expect(subjRes.fallback_reason).toContain('Subject:');
 
@@ -399,7 +398,7 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const mdRes = await generateDraft(facts);
+    const mdRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(mdRes.draft_source).toBe('llm_rejected_fallback');
     expect(mdRes.fallback_reason).toContain('markdown');
 
@@ -413,15 +412,13 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const okRes = await generateDraft(facts);
+    const okRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(okRes.draft_source).toBe('llm');
     expect(okRes.fallback_reason).toBeNull();
     expect(okRes.draft).toBe(cleanReply);
   });
 
   it('g) rejects a reply missing the exact ticket ID and accepts one that includes it', async () => {
-    process.env.ANTHROPIC_API_KEY = 'test-key';
-
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -436,7 +433,7 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const missingIdRes = await generateDraft(facts);
+    const missingIdRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(missingIdRes.draft_source).toBe('llm_rejected_fallback');
     expect(missingIdRes.fallback_reason).toContain('SR-40087');
 
@@ -450,9 +447,39 @@ describe('generateDraft with mocked fetch', () => {
         }),
       })
     );
-    const okRes = await generateDraft(facts);
+    const okRes = await generateDraft(facts, { apiKey: 'test-key' });
     expect(okRes.draft_source).toBe('llm');
     expect(okRes.fallback_reason).toBeNull();
     expect(okRes.draft).toBe(withIdReply);
+  });
+
+  it('h) strips the API key from fallback_reason on a 401 response whose body echoes the key', async () => {
+    const secretKey = 'sk-ant-secret-key-12345';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 401,
+        text: async () => `invalid x-api-key: ${secretKey}`,
+      })
+    );
+    const res = await generateDraft(facts, { apiKey: secretKey });
+    expect(res.draft_source).toBe('llm_rejected_fallback');
+    expect(res.fallback_reason).toContain('http_401:');
+    expect(JSON.stringify(res)).not.toContain(secretKey);
+  });
+
+  it('i) sends anthropic-dangerous-direct-browser-access: "true" when isBrowser is true', async () => {
+    const validReply = `Hello, as of ${exportedAtLabel}, your Split AC SR-40087 is scheduled for Saturday, 12 December in the 14:00-17:00 slot.`;
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ content: [{ type: 'text', text: validReply }] }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await generateDraft(facts, { apiKey: 'test-key', isBrowser: true });
+    expect(
+      fetchMock.mock.calls[0][1].headers['anthropic-dangerous-direct-browser-access']
+    ).toBe('true');
   });
 });

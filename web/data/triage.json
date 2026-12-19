@@ -27,6 +27,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -46,6 +47,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -65,6 +67,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -84,6 +87,16 @@
       "draft": "Namaste, 7:00 am on 11 December tak aapke Refrigerator ticket SR-40130 ke liye abhi technician assign nahi hua hai. Hamari team isse dekh rahi hai aur technician assign hone par aapko update milega.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null,
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "hinglish",
+        "ops_action": "assign technician"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -103,6 +116,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Split AC service request SR-40087 is scheduled for Saturday, 12 December in the 14:00-17:00 slot.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -122,6 +144,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -143,6 +166,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -164,6 +188,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -183,6 +208,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Dishwasher service request SR-40155 is scheduled for Tuesday, 15 December in the 10:00-13:00 slot.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -202,6 +236,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Chimney service request SR-40102 is currently awaiting a spare part. We do not have an ETA yet and will update you once the part is available.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null,
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -221,6 +264,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -242,6 +286,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Refrigerator service request SR-40099 is scheduled for Saturday, 12 December in the 10:00-13:00 slot.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -261,6 +314,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -282,6 +336,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -303,6 +358,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -322,6 +378,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -341,6 +398,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Split AC service request SR-40144 is scheduled for Saturday, 12 December in the 14:00-17:00 slot.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -360,6 +426,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -379,6 +446,15 @@
       "draft": "Hello, as of 7:00 am on 11 December, your Water purifier service request SR-40118 is scheduled for Sunday, 13 December in the 10:00-13:00 slot.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "en"
+      },
       "status": "needs_human_approval"
     },
     {
@@ -398,6 +474,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -419,6 +496,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -440,6 +518,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -459,6 +538,7 @@
       "draft": null,
       "draft_source": null,
       "fallback_reason": null,
+      "draft_facts": null,
       "status": "needs_human_approval"
     },
     {
@@ -478,6 +558,15 @@
       "draft": "Namaste, 7:00 am on 11 December ke mutabik aapka Microwave ticket SR-40133 Monday, 14 December ko 14:00-17:00 slot ke liye scheduled hai.",
       "draft_source": "template",
       "fallback_reason": "no_api_key",
+      "draft_facts": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00",
+        "exported_at_label": "7:00 am on 11 December",
+        "language": "hinglish"
+      },
       "status": "needs_human_approval"
     }
   ]

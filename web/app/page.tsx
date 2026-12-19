@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import TriageViewer, { type TriageData } from '../components/TriageViewer';
+import TryItLive from '../components/TryItLive';
 
 const GITHUB_REPO_URL = 'https://github.com/yashshrivastavaa/inbox-triage-assistant';
 
@@ -26,6 +27,8 @@ export default function HomePage() {
           </a>
         </div>
       </header>
+
+      <TryItLive records={data.records} />
 
       <TriageViewer data={data} />
 

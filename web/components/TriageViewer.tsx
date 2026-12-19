@@ -27,6 +27,7 @@ export interface TriageRecord {
   draft: string | null;
   draft_source: string | null;
   fallback_reason: string | null;
+  draft_facts: unknown | null;
   status: string;
 }
 

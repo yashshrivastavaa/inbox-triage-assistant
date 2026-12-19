@@ -66,6 +66,7 @@ export interface TriageRecord {
   draft: string | null;
   draft_source: DraftSource | null;
   fallback_reason: string | null;
+  draft_facts: DraftFacts | null;
   status: 'needs_human_approval';
 }
 

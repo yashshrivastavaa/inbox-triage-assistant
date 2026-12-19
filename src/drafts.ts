@@ -175,9 +175,26 @@ export function validateDraft(draft: string, facts: DraftFacts): ValidationResul
   return { valid: true };
 }
 
-export async function generateDraft(facts: DraftFacts): Promise<DraftResult> {
+export interface GenerateDraftOptions {
+  apiKey?: string;
+  model?: string;
+  isBrowser?: boolean;
+}
+
+function sanitizeErrorText(text: string, apiKey?: string): string {
+  let clean = text;
+  if (apiKey) {
+    clean = clean.split(apiKey).join('[REDACTED]');
+  }
+  return clean.slice(0, 200);
+}
+
+export async function generateDraft(
+  facts: DraftFacts,
+  options: GenerateDraftOptions = {}
+): Promise<DraftResult> {
   const template = buildTemplateDraft(facts);
-  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  const apiKey = options.apiKey?.trim();
 
   if (!apiKey) {
     return {
@@ -187,7 +204,7 @@ export async function generateDraft(facts: DraftFacts): Promise<DraftResult> {
     };
   }
 
-  const model = process.env.ANTHROPIC_MODEL?.trim() || 'claude-haiku-5-5';
+  const model = options.model?.trim() || 'claude-haiku-5-5';
 
   try {
     const prompt = [
@@ -206,13 +223,18 @@ export async function generateDraft(facts: DraftFacts): Promise<DraftResult> {
       `Facts: ${JSON.stringify(facts)}`,
     ].join('\n');
 
+    const headers: Record<string, string> = {
+      'content-type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    };
+    if (options.isBrowser) {
+      headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    }
+
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
+      headers,
       body: JSON.stringify({
         model,
         max_tokens: 1024,
@@ -225,7 +247,7 @@ export async function generateDraft(facts: DraftFacts): Promise<DraftResult> {
       return {
         draft: template,
         draft_source: 'llm_rejected_fallback',
-        fallback_reason: `http_${response.status}: ${errBody.slice(0, 200)}`,
+        fallback_reason: `http_${response.status}: ${sanitizeErrorText(errBody, apiKey)}`,
       };
     }
 
@@ -265,7 +287,7 @@ export async function generateDraft(facts: DraftFacts): Promise<DraftResult> {
     return {
       draft: template,
       draft_source: 'llm_rejected_fallback',
-      fallback_reason: `exception: ${message}`,
+      fallback_reason: `exception: ${sanitizeErrorText(message, apiKey)}`,
     };
   }
 }

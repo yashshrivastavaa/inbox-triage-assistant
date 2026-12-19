@@ -47,9 +47,10 @@ export async function runTriage(
     let draft: string | null = null;
     let draftSource: TriageRecord['draft_source'] = null;
     let fallbackReason: string | null = null;
+    let draftFacts: DraftFacts | null = null;
 
     if (item.route === 'draft_reply' && item.isPrimaryInCase && item.ticketRecord) {
-      const facts: DraftFacts = {
+      draftFacts = {
         ticket: item.ticketRecord.ticket,
         product: item.ticketRecord.product,
         status: item.ticketRecord.status,
@@ -59,7 +60,10 @@ export async function runTriage(
         language: item.language,
         ...(item.opsAction ? { ops_action: item.opsAction } : {}),
       };
-      const result = await generateDraft(facts);
+      const result = await generateDraft(draftFacts, {
+        apiKey: process.env.ANTHROPIC_API_KEY,
+        model: process.env.ANTHROPIC_MODEL,
+      });
       draft = result.draft;
       draftSource = result.draft_source;
       fallbackReason = result.fallback_reason;
@@ -82,6 +86,7 @@ export async function runTriage(
       draft,
       draft_source: draftSource,
       fallback_reason: fallbackReason,
+      draft_facts: draftFacts,
       status: 'needs_human_approval',
     });
   }
